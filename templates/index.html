@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Gastos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <h1>Controle de Gastos</h1>
+
+        <section class="cartao">
+            <label>
+                Mês de referência
+                <input type="month" id="mes">
+            </label>
+        </section>
+
+        <section class="cartao resumo">
+            <span>Total do mês (fixos + usuais)</span>
+            <strong id="total">R$ 0,00</strong>
+        </section>
+
+        <section class="cartao">
+            <h2>Resumo do mês</h2>
+            <div class="tabela-rolagem">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Categoria</th>
+                            <th>Fixos</th>
+                            <th>Usuais</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resumo-mes"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="cartao">
+            <h2>Gastos fixos (todo mês)</h2>
+            <form id="form-fixo">
+                <label>
+                    Descrição
+                    <input type="text" id="descricao-fixo" placeholder="Ex.: Aluguel" required>
+                </label>
+                <label>
+                    Valor (R$)
+                    <input type="number" id="valor-fixo" step="0.01" min="0.01" placeholder="0,00" required>
+                </label>
+                <label>
+                    Categoria
+                    <select id="categoria-fixo" required></select>
+                </label>
+                <label>
+                    Dia do vencimento
+                    <input type="number" id="dia-fixo" min="1" max="31" placeholder="1 a 31" required>
+                </label>
+                <button type="submit">Adicionar gasto fixo</button>
+            </form>
+
+            <div class="tabela-rolagem">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Vencimento</th>
+                            <th>Descrição</th>
+                            <th>Categoria</th>
+                            <th>Valor</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lista-fixos"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="cartao">
+            <h2>Novo gasto</h2>
+            <form id="form-gasto">
+                <label>
+                    Descrição
+                    <input type="text" id="descricao" placeholder="Ex.: Almoço" required>
+                </label>
+                <label>
+                    Valor (R$)
+                    <input type="number" id="valor" step="0.01" min="0.01" placeholder="0,00" required>
+                </label>
+                <label>
+                    Categoria
+                    <select id="categoria" required></select>
+                </label>
+                <label>
+                    Data
+                    <input type="date" id="data" required>
+                </label>
+                <button type="submit" id="botao-salvar">Adicionar gasto</button>
+                <button type="button" id="botao-cancelar" class="secundario" hidden>Cancelar edição</button>
+            </form>
+        </section>
+
+        <section class="cartao">
+            <h2>Gastos do mês</h2>
+            <div class="tabela-rolagem">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Descrição</th>
+                            <th>Categoria</th>
+                            <th>Valor</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lista-gastos"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
