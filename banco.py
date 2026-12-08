@@ -1,6 +1,7 @@
 import sqlite3
+from pathlib import Path
 
-NOME_BANCO = "gastos.db"
+NOME_BANCO = Path(__file__).parent / "gastos.db"
 
 
 def conectar():
