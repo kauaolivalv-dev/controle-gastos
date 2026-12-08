@@ -12,6 +12,8 @@ from banco import (
     listar_fixos,
     excluir_fixo,
     resumo_mensal,
+    obter_renda,
+    salvar_renda,
 )
 
 app = Flask(__name__)
@@ -65,6 +67,23 @@ def ler_dados_do_fixo():
         return None
 
     return descricao, valor, categoria, dia
+
+def ler_renda():
+    dados = request.get_json(silent=True)
+    if not isinstance(dados, dict):
+        return None
+
+    mes = str(dados.get("mes", "")).strip()
+
+    try:
+        valor = float(dados.get("valor"))
+    except (TypeError, ValueError):
+        return None
+
+    if not mes_valido(mes) or not 0 <= valor < 1e12:
+        return None
+
+    return mes, valor
 @app.route("/")
 def inicio():
     return render_template("index.html")
@@ -133,6 +152,21 @@ def api_resumo():
     if not mes_valido(mes):
         return jsonify({"erro": "Mês inválido. Use AAAA-MM"}), 400
     return jsonify(resumo_mensal(mes))
+
+@app.route("/api/renda", methods=["GET"])
+def api_obter_renda():
+    mes = request.args.get("mes")
+    if not mes_valido(mes):
+        return jsonify({"erro": "Mês inválido. Use AAAA-MM"}), 400
+    return jsonify({"mes": mes, "valor": obter_renda(mes)})
+
+@app.route("/api/renda", methods=["PUT"])
+def api_salvar_renda():
+    dados = ler_renda()
+    if dados is None:
+        return jsonify({"erro": "Dados inválidos"}), 400
+    salvar_renda(*dados)
+    return jsonify({"mes": dados[0], "valor": dados[1]})
 
 if __name__ == "__main__":
     app.run(debug=True)

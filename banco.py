@@ -1,7 +1,6 @@
 import sqlite3
-from pathlib import Path
 
-NOME_BANCO = Path(__file__).parent / "gastos.db"
+NOME_BANCO = "gastos.db"
 
 
 def conectar():
@@ -34,8 +33,17 @@ def criar_tabela():
         )
         """
     )
+    conexao.execute(
+        """
+        CREATE TABLE IF NOT EXISTS rendas (
+            mes TEXT PRIMARY KEY,
+            valor REAL NOT NULL
+        )
+        """
+    )
     conexao.commit()
     conexao.close()
+    
 def adicionar_gasto(descricao, valor, categoria, data):
     conexao = conectar()
     conexao.execute(
@@ -153,3 +161,20 @@ def resumo_mensal(mes):
             }
         )
     return resumo
+
+def obter_renda(mes):
+    conexao = conectar()
+    linha = conexao.execute("SELECT valor FROM rendas WHERE mes = ?", (mes,)).fetchone()
+    conexao.close()
+    return linha["valor"] if linha else 0
+
+
+def salvar_renda(mes, valor):
+    conexao = conectar()
+    conexao.execute(
+        "INSERT INTO rendas (mes, valor) VALUES (?, ?) "
+        "ON CONFLICT(mes) DO UPDATE SET valor = excluded.valor",
+        (mes, valor),
+    )
+    conexao.commit()
+    conexao.close()

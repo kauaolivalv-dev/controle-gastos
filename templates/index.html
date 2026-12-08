@@ -7,118 +7,81 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <main class="container">
-        <h1>Controle de Gastos</h1>
-
-        <section class="cartao">
-            <label>
-                Mês de referência
+    <div class="app">
+        <header class="topo">
+            <h1>Controle de <span>Gastos</span></h1>
+            <label class="mes">
+                Mês
                 <input type="month" id="mes">
             </label>
-        </section>
+        </header>
 
-        <section class="cartao resumo">
-            <span>Total do mês (fixos + usuais)</span>
-            <strong id="total">R$ 0,00</strong>
-        </section>
+        <main class="painel">
+            <section class="cartao">
+                <h2>Gastos fixos <small>todo mês</small></h2>
+                <form id="form-fixo" class="form-compacto">
+                    <input type="text" id="descricao-fixo" placeholder="Descrição (ex.: Aluguel)" aria-label="Descrição do gasto fixo" required>
+                    <input type="number" id="valor-fixo" step="0.01" min="0.01" placeholder="Valor (R$)" aria-label="Valor do gasto fixo" required>
+                    <select id="categoria-fixo" aria-label="Categoria do gasto fixo" required></select>
+                    <input type="number" id="dia-fixo" min="1" max="31" placeholder="Dia do vencimento" aria-label="Dia do vencimento" required>
+                    <button type="submit" class="verde">Adicionar fixo</button>
+                </form>
+                <ul class="lista" id="lista-fixos"></ul>
+            </section>
 
-        <section class="cartao">
-            <h2>Resumo do mês</h2>
-            <div class="tabela-rolagem">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Categoria</th>
-                            <th>Fixos</th>
-                            <th>Usuais</th>
-                            <th>Total</th>
-                        </tr>
-                    </thead>
-                    <tbody id="resumo-mes"></tbody>
-                </table>
-            </div>
-        </section>
+            <section class="centro">
+                <div class="cartao total">
+                    <span class="rotulo">Total de gastos do mês</span>
+                    <strong id="total">R$ 0,00</strong>
+                    <span class="detalhe">Fixos <b id="total-fixos">R$ 0,00</b> · Usuais <b id="total-usuais">R$ 0,00</b></span>
+                </div>
 
-        <section class="cartao">
-            <h2>Gastos fixos (todo mês)</h2>
-            <form id="form-fixo">
-                <label>
-                    Descrição
-                    <input type="text" id="descricao-fixo" placeholder="Ex.: Aluguel" required>
-                </label>
-                <label>
-                    Valor (R$)
-                    <input type="number" id="valor-fixo" step="0.01" min="0.01" placeholder="0,00" required>
-                </label>
-                <label>
-                    Categoria
-                    <select id="categoria-fixo" required></select>
-                </label>
-                <label>
-                    Dia do vencimento
-                    <input type="number" id="dia-fixo" min="1" max="31" placeholder="1 a 31" required>
-                </label>
-                <button type="submit">Adicionar gasto fixo</button>
-            </form>
+                <div class="linha-dupla">
+                    <form class="cartao" id="form-renda">
+                        <label class="rotulo" for="renda">Renda do mês</label>
+                        <div class="campo-acao">
+                            <input type="number" id="renda" step="0.01" min="0" placeholder="0,00">
+                            <button type="submit" class="verde">Salvar</button>
+                        </div>
+                    </form>
+                    <div class="cartao sobra" id="cartao-sobra">
+                        <span class="rotulo">Sobra do mês</span>
+                        <strong id="sobra">—</strong>
+                    </div>
+                </div>
 
-            <div class="tabela-rolagem">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Vencimento</th>
-                            <th>Descrição</th>
-                            <th>Categoria</th>
-                            <th>Valor</th>
-                            <th>Ações</th>
-                        </tr>
-                    </thead>
-                    <tbody id="lista-fixos"></tbody>
-                </table>
-            </div>
-        </section>
+                <div class="cartao resumo">
+                    <h2>Resumo por categoria</h2>
+                    <div class="rolagem">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Categoria</th>
+                                    <th>Fixos</th>
+                                    <th>Usuais</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resumo-mes"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
 
-        <section class="cartao">
-            <h2>Novo gasto</h2>
-            <form id="form-gasto">
-                <label>
-                    Descrição
-                    <input type="text" id="descricao" placeholder="Ex.: Almoço" required>
-                </label>
-                <label>
-                    Valor (R$)
-                    <input type="number" id="valor" step="0.01" min="0.01" placeholder="0,00" required>
-                </label>
-                <label>
-                    Categoria
-                    <select id="categoria" required></select>
-                </label>
-                <label>
-                    Data
-                    <input type="date" id="data" required>
-                </label>
-                <button type="submit" id="botao-salvar">Adicionar gasto</button>
-                <button type="button" id="botao-cancelar" class="secundario" hidden>Cancelar edição</button>
-            </form>
-        </section>
-
-        <section class="cartao">
-            <h2>Gastos do mês</h2>
-            <div class="tabela-rolagem">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Data</th>
-                            <th>Descrição</th>
-                            <th>Categoria</th>
-                            <th>Valor</th>
-                            <th>Ações</th>
-                        </tr>
-                    </thead>
-                    <tbody id="lista-gastos"></tbody>
-                </table>
-            </div>
-        </section>
-    </main>
+            <section class="cartao">
+                <h2>Gastos usuais <small>do mês</small></h2>
+                <form id="form-gasto" class="form-compacto">
+                    <input type="text" id="descricao" placeholder="Descrição (ex.: Almoço)" aria-label="Descrição do gasto" required>
+                    <input type="number" id="valor" step="0.01" min="0.01" placeholder="Valor (R$)" aria-label="Valor do gasto" required>
+                    <select id="categoria" aria-label="Categoria do gasto" required></select>
+                    <input type="date" id="data" aria-label="Data do gasto" required>
+                    <button type="submit" class="verde" id="botao-salvar">Adicionar gasto</button>
+                    <button type="button" class="cinza" id="botao-cancelar" hidden>Cancelar edição</button>
+                </form>
+                <ul class="lista" id="lista-gastos"></ul>
+            </section>
+        </main>
+    </div>
 
     <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
